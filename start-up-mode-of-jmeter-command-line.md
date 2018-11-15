@@ -36,17 +36,21 @@ JMeter3.0在bin目录新增了reportgenerator.properties文件保存了所有关
 1.总体配置
 总体配置都是以jmeter.reportgenerator.为前缀，如：jmeter.reportgenerator.overall_granularity=60000
 overall_granularity：定义采样点粒度，默认为60000ms，通常在稳定性以外的测试中，我们可能需要定义更细的粒度，比如1000ms，我们可以在user.properties文件末尾添加如下配置：
+
 # Change this parameter if you want to change the granularity of over time graphs.
 jmeter.reportgenerator.overall_granularity=6000
+
 report_title:定义报告的标题，我们可能需要将标题定义为实际测试项名称
 apdex_satisfied_threshold：定义Apdex评估中满意的阈值(单位ms)
 apdex_tolerated_threshold: 定义Apdex评估中可容忍的阈值
 Apdext = (Satisfied Count + Tolerating Count / 2) / Total Samples
 另外，在jmeter.properties中，有关于集合报告中的三个百分位的默认值：
+
 aggregate_rpt_pct1 : Defaults to 90
 aggregate_rpt_pct2 : Defaults to 95
 aggregate_rpt_pct3 : Defaults to 99
-可以在user.properties中对其进行覆盖，如：aggregate_rpt_pct1 = 70，效果如下：
+
+可以在user.properties中对其进行覆盖
 
 2.图表配置
 每个图表配置都是以jmeter.reportgenerator.graph.<图表名称>.为前缀。
